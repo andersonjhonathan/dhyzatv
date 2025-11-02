@@ -1,0 +1,83 @@
+[
+  {
+    "id": "1",
+    "title": "O Protetor 3: Capítulo Final",
+    "year": 2023,
+    "genre": "Ação, Suspense",
+    "description": "Robert McCall enfrenta seu passado sombrio para proteger seus amigos em uma pequena cidade italiana. A justiça será definitiva.",
+    "cover": "protector3.jpg",
+    "hls": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "category": "Filmes"
+  },
+  {
+    "id": "2",
+    "title": "John Wick 4: Baba Yaga",
+    "year": 2023,
+    "genre": "Ação, Crime",
+    "description": "John Wick descobre um caminho para derrotar a Alta Cúpula, mas antes de conquistar sua liberdade, ele deve enfrentar um novo inimigo.",
+    "cover": "johnwick4.jpg",
+    "hls": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    "category": "Filmes"
+  },
+  {
+    "id": "3",
+    "title": "Homem-Aranha: Através do Aranhaverso",
+    "year": 2023,
+    "genre": "Animação, Aventura",
+    "description": "Miles Morales volta para uma nova e eletrizante aventura no multiverso, enfrentando versões alternativas do Homem-Aranha.",
+    "cover": "aranhaverso.jpg",
+    "hls": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+    "category": "Animes"
+  },
+  {
+    "id": "4",
+    "title": "Interestelar",
+    "year": 2014,
+    "genre": "Ficção Científica, Drama",
+    "description": "Uma equipe de exploradores viaja através de um buraco de minhoca no espaço em uma tentativa de garantir o futuro da humanidade.",
+    "cover": "interestelar.jpg",
+    "hls": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    "category": "Filmes"
+  },
+  {
+    "id": "5",
+    "title": "Barbie",
+    "year": 2023,
+    "genre": "Comédia, Fantasia",
+    "description": "Barbie vive uma crise existencial e decide embarcar em uma jornada para o mundo real em busca de autoconhecimento.",
+    "cover": "barbie.jpg",
+    "hls": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    "category": "Filmes"
+  },
+  {
+    "id": "6",
+    "title": "Stranger Things",
+    "year": 2016,
+    "genre": "Drama, Fantasia, Mistério",
+    "description": "Um grupo de crianças enfrenta eventos sobrenaturais e conspirações secretas em Hawkins, Indiana.",
+    "cover": "strangerthings.jpg",
+    "hls": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "category": "Séries"
+  },
+  {
+    "id": "7",
+    "title": "The Witcher",
+    "year": 2019,
+    "genre": "Ação, Aventura, Fantasia",
+    "description": "Geralt de Rívia, um caçador de monstros, luta para encontrar seu lugar em um mundo onde as pessoas são muitas vezes mais cruéis que as bestas.",
+    "cover": "witcher.jpg",
+    "hls": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    "category": "Séries"
+  },
+
+  {
+    "id": "8",
+    "title": "Breaking Bad",
+    "year": 2008,
+    "genre": "Crime, Drama, Thriller",
+    "description": "Um professor de química se torna fabricante de metanfetamina após ser diagnosticado com câncer terminal.",
+    "cover": "breakingbad.jpg",
+    "hls": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+    "category": "Séries"
+  }
+]

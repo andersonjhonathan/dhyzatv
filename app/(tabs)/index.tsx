@@ -1,98 +1,153 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, ScrollView, Dimensions } from "react-native";
+import { useRouter } from "expo-router";
+import movies from "../../app/assets/mock/movies.json";
+import { StatusBar } from "expo-status-bar"; // Use expo-status-bar para consistência
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+// Categorias (adicione mais como "Kids" se quiser aproximar mais do YouCine)
+const CATEGORIES = ["Filmes", "Séries", "Animes"];
+
+// Mapa de imagens (mesmo do seu código)
+const IMAGES: Record<string, any> = {
+    "protector3.jpg": require("../../assets/images/godzilla.webp"),
+    "johnwick4.jpg": require("../../assets/images/johnwick.webp"),
+    "aranhaverso.jpg": require("../../assets/images/spiderman.jpg"),
+    "interestelar.jpg": require("../../assets/images/interestelar.webp"),
+    "barbie.jpg": require("../../assets/images/barbie.webp"),
+    "strangerthings.jpg": require("../../assets/images/strangerthings.jpg"),
+    "witcher.jpg": require("../../assets/images/witcher.jpg"),
+    "breakingbad.jpg": require("../../assets/images/breakingbad.jpg"),
+};
 
 export default function HomeScreen() {
-  return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    const router = useRouter();
+    const featured = movies[0]; // Primeiro item como banner destacado (como no YouCine)
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
-  );
+    return (
+        <View style={styles.container}>
+            <StatusBar style="light" />
+            <ScrollView>
+                <View style={styles.headerContainer}>
+                    <Text style={styles.header}>🎬 DhyzaTV</Text>
+                    <TouchableOpacity onPress={() => {/* Implemente busca */}}>
+                        <Text style={styles.searchIcon}>🔍</Text>
+                    </TouchableOpacity>
+                </View>
+
+                {/* Banner destacado (similar ao featured do YouCine) */}
+                <TouchableOpacity 
+                    style={styles.banner}
+                    onPress={() => router.push({ pathname: "/details", params: { id: featured.id } })}
+                >
+                    <Image source={IMAGES[featured.cover]} style={styles.bannerImage} />
+                    <View style={styles.bannerText}>
+                        <Text style={styles.bannerTitle}>{featured.title}</Text>
+                        <Text style={styles.bannerYear}>{featured.year}</Text>
+                    </View>
+                </TouchableOpacity>
+
+                {CATEGORIES.map((cat) => {
+                    const items = movies.filter((m) => m.category === cat);
+                    return (
+                        <View key={cat} style={styles.section}>
+                            <Text style={styles.sectionTitle}>{cat}</Text>
+                            <FlatList
+                                data={items}
+                                keyExtractor={(i) => i.id.toString()}
+                                horizontal
+                                showsHorizontalScrollIndicator={false}
+                                renderItem={({ item }) => (
+                                    <TouchableOpacity
+                                        style={styles.card}
+                                        onPress={() => router.push({ pathname: "/details", params: { id: item.id } })}
+                                    >
+                                        <Image
+                                            source={IMAGES[item.cover]}
+                                            style={styles.poster}
+                                        />
+                                        <Text style={styles.title} numberOfLines={1}>
+                                            {item.title}
+                                        </Text>
+                                    </TouchableOpacity>
+                                )}
+                            />
+                        </View>
+                    );
+                })}
+            </ScrollView>
+        </View>
+    );
 }
 
+const { width } = Dimensions.get("window");
+
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+    container: {
+        flex: 1,
+        backgroundColor: "#102a2a", // Teal escuro como YouCine
+    },
+    headerContainer: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: 15,
+    },
+    header: {
+        color: "#fff",
+        fontSize: 26,
+        fontWeight: "bold",
+    },
+    searchIcon: {
+        color: "#fff",
+        fontSize: 24,
+    },
+    banner: {
+        height: 200,
+        margin: 10,
+        borderRadius: 10,
+        overflow: "hidden",
+    },
+    bannerImage: {
+        width: "100%",
+        height: "100%",
+    },
+    bannerText: {
+        position: "absolute",
+        bottom: 10,
+        left: 10,
+    },
+    bannerTitle: {
+        color: "#fff",
+        fontSize: 20,
+        fontWeight: "bold",
+    },
+    bannerYear: {
+        color: "#ff9900", // Laranja como acentos do YouCine
+        fontSize: 14,
+    },
+    section: {
+        marginBottom: 30,
+    },
+    sectionTitle: {
+        color: "#ff9900", // Laranja para títulos de seção
+        fontSize: 20,
+        fontWeight: "bold",
+        marginLeft: 12,
+        marginBottom: 10,
+    },
+    card: {
+        width: width / 3 - 20, // Maior para mobile
+        marginHorizontal: 10,
+    },
+    poster: {
+        width: "100%",
+        height: 200,
+        borderRadius: 10,
+    },
+    title: {
+        color: "#ccc",
+        fontSize: 14,
+        marginTop: 4,
+        textAlign: "center",
+    },
 });
